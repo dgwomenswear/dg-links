@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0E2233">
+<title>DG | ملابس نسائية</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #0E2233;
+    color: #F5F1E6;
+    font-family: "Segoe UI", Tahoma, Arial, "Noto Naskh Arabic", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 28px 18px 40px;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { width: 100%; max-width: 460px; }
+  header { text-align: center; margin-bottom: 30px; }
+  h1 {
+    margin: 0;
+    font-size: 64px;
+    line-height: 1;
+    letter-spacing: 4px;
+    color: #D4AF37;
+    font-weight: 700;
+  }
+  .sub {
+    margin: 10px 0 0;
+    font-size: 20px;
+    color: #F5F1E6;
+  }
+  .tag {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: #9FB0BE;
+  }
+  section { margin-bottom: 26px; }
+  h2 {
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #D4AF37;
+    letter-spacing: 1px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+    padding-bottom: 8px;
+  }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 58px;
+    margin-bottom: 12px;
+    padding: 14px 18px;
+    border: 1.5px solid #D4AF37;
+    border-radius: 14px;
+    background: rgba(212, 175, 55, 0.06);
+    color: #F5F1E6;
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .btn:active { transform: scale(0.985); background: rgba(212, 175, 55, 0.16); }
+  .btn.pay {
+    background: rgba(212, 175, 55, 0.12);
+    color: #D4AF37;
+  }
+  .idbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 10px 12px;
+    border: 1px dashed rgba(212, 175, 55, 0.5);
+    border-radius: 12px;
+    direction: ltr;
+    justify-content: space-between;
+  }
+  .id {
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    color: #F5F1E6;
+    word-break: break-all;
+    text-align: left;
+  }
+  .copy {
+    flex: 0 0 auto;
+    padding: 7px 12px;
+    border: 1px solid #D4AF37;
+    border-radius: 9px;
+    background: transparent;
+    color: #D4AF37;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .copy:active { background: rgba(212, 175, 55, 0.18); }
+  .warn {
+    margin: 10px 0 0;
+    font-size: 12.5px;
+    color: #9FB0BE;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header>
+    <h1>DG</h1>
+    <p class="sub">ملابس نسائية</p>
+    <p class="tag">كل لينكاتنا في مكان واحد</p>
+  </header>
+
+  <section>
+    <h2>تابعنا</h2>
+    <a class="btn" href="https://www.tiktok.com/@dgwomenswear" target="_blank" rel="noopener">تيك توك</a>
+    <a class="btn" href="https://www.instagram.com/dg4clothes" target="_blank" rel="noopener">إنستجرام</a>
+    <a class="btn" href="https://www.facebook.com/share/1JaNhbedib/" target="_blank" rel="noopener">فيسبوك</a>
+    <a class="btn" href="https://chat.whatsapp.com/IuyGWFoVxlHCgUxUx0gfWh" target="_blank" rel="noopener">جروب واتساب</a>
+  </section>
+
+  <section>
+    <h2>الدفع</h2>
+    <a class="btn pay" href="https://ipn.eg/S/sayedebrahim85/instapay/8lepi2" target="_blank" rel="noopener">ادفع بإنستاباي</a>
+    <a class="btn pay" href="http://vf.eg/vfcash?id=mt&amp;qrId=vxuoQY" target="_blank" rel="noopener">ادفع بفودافون كاش</a>
+
+    <div class="idbox">
+      <span class="id" id="ip">sayedebrahim85@instapay</span>
+      <button class="copy" id="copyBtn" type="button">انسخ</button>
+    </div>
+    <p class="warn">تأكد من المعرّف قبل أي تحويل</p>
+  </section>
+
+</main>
+
+<script>
+  (function () {
+    var btn = document.getElementById('copyBtn');
+    var target = document.getElementById('ip');
+    btn.addEventListener('click', function () {
+      var text = target.textContent.trim();
+      function done() {
+        btn.textContent = 'تم النسخ';
+        setTimeout(function () { btn.textContent = 'انسخ'; }, 1600);
+      }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+    });
+  })();
+</script>
+</body>
+</html>
